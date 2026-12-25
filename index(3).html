@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painful Arthroplasty Navigator - Orthopaedic Clinical Decision Support">
+  <meta name="theme-color" content="#102a43">
+  <title>Painful Arthroplasty Navigator | PAN MVP v1</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-mark">PAN</div>
+    <div><h1>Painful Arthroplasty Navigator</h1><p>Orthopaedic Clinical Decision Support</p></div>
+  </div>
+  <div class="header-credit">AI-assisted design by Dr. Soheil Mehdipoor</div>
+</header>
+
+<main class="container">
+  <section class="intro-panel">
+    <div>
+      <span class="eyebrow">PAN MVP v1</span>
+      <h2>Structured assessment of the painful arthroplasty</h2>
+      <p>A joint-specific clinical reasoning aid for painful total knee, total hip, anatomic shoulder and reverse shoulder arthroplasty.</p>
+    </div>
+    <div class="privacy-note"><strong>Privacy notice</strong><span>Information is processed in the active browser session only. No patient database, local storage or external transmission is used. Use synthetic data during development and testing. A printed or saved report may contain patient information.</span></div>
+  </section>
+
+  <section class="module-section">
+    <h2>Select arthroplasty type</h2>
+    <p class="section-hint">Select the joint to load its differential diagnoses, examination checklist and imaging checklist.</p>
+    <div class="joint-grid">
+      <button type="button" class="joint-card" data-joint="TKA"><span class="joint-code">TKA</span><strong>Total Knee Arthroplasty</strong><small>Painful total knee replacement</small></button>
+      <button type="button" class="joint-card" data-joint="THA"><span class="joint-code">THA</span><strong>Total Hip Arthroplasty</strong><small>Painful total hip replacement</small></button>
+      <button type="button" class="joint-card" data-joint="TSA"><span class="joint-code">TSA</span><strong>Anatomic Total Shoulder</strong><small>Painful anatomic shoulder arthroplasty</small></button>
+      <button type="button" class="joint-card" data-joint="RSA"><span class="joint-code">RSA</span><strong>Reverse Shoulder Arthroplasty</strong><small>Painful reverse shoulder arthroplasty</small></button>
+    </div>
+  </section>
+
+  <section id="assessmentPanel" class="assessment-panel hidden">
+    <div class="panel-heading">
+      <div><span class="eyebrow">CLINICAL ASSESSMENT</span><h2 id="selectedJointTitle">Joint Assessment</h2></div>
+      <span class="status-label">Session-based assessment</span>
+    </div>
+
+    <form id="panForm" autocomplete="off">
+      <section class="form-section">
+        <h3>1. Patient and Implant Profile</h3>
+        <div class="form-grid">
+          <label>Age<input id="patientAge" type="number" min="0" max="120" placeholder="Age in years"></label>
+          <label>Sex<select id="patientSex"><option value="">Not recorded</option><option value="Female">Female</option><option value="Male">Male</option><option value="Other / not specified">Other / not specified</option></select></label>
+          <label>Index arthroplasty date<input id="surgeryDate" type="date"></label>
+          <label>Previous revision procedures<input id="revisionCount" type="number" min="0" step="1" placeholder="Number of revisions"></label>
+          <label>Implant model / manufacturer<input id="implantModel" type="text" placeholder="Optional"></label>
+          <label>Fixation<select id="fixation"><option value="">Not recorded</option><option value="Cemented">Cemented</option><option value="Uncemented">Uncemented</option><option value="Hybrid">Hybrid</option><option value="Unknown">Unknown</option></select></label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>2. Pain Assessment</h3>
+        <div class="form-grid">
+          <label>Pain onset / timeline<select id="painOnset"><option value="">Select</option><option>Persistent since index surgery</option><option>Pain-free interval followed by acute pain</option><option>Gradual progressive pain</option><option>Sudden onset after trauma</option><option>Early postoperative pain</option><option>Unknown</option></select></label>
+          <label>Pain duration<input id="painDuration" type="text" placeholder="e.g. 3 months"><div class="quick-options"><button type="button" class="quick-option" data-target="painDuration" data-value="Less than 6 weeks">&lt; 6 weeks</button><button type="button" class="quick-option" data-target="painDuration" data-value="6 weeks to 3 months">6 weeks–3 months</button><button type="button" class="quick-option" data-target="painDuration" data-value="3 to 12 months">3–12 months</button><button type="button" class="quick-option" data-target="painDuration" data-value="More than 1 year">&gt; 1 year</button></div></label>
+          <label>Pain score (0–10)<input id="painScore" type="number" min="0" max="10" step="1" placeholder="0–10"></label>
+          <label>Pain location<input id="painLocation" type="text" placeholder="Describe or select locations"><div class="quick-options" id="painLocationOptions"><button type="button" class="quick-option" data-target="painLocation" data-value="Anterior">Anterior</button><button type="button" class="quick-option" data-target="painLocation" data-value="Medial">Medial</button><button type="button" class="quick-option" data-target="painLocation" data-value="Lateral">Lateral</button><button type="button" class="quick-option" data-target="painLocation" data-value="Posterior">Posterior</button><button type="button" class="quick-option" data-target="painLocation" data-value="Groin">Groin</button><button type="button" class="quick-option" data-target="painLocation" data-value="Thigh">Thigh</button><button type="button" class="quick-option" data-target="painLocation" data-value="Buttock">Buttock</button><button type="button" class="quick-option" data-target="painLocation" data-value="Diffuse">Diffuse</button></div></label>
+        </div>
+        <label class="full-field">Pain pattern and provoking factors<textarea id="painPattern" placeholder="Start-up pain, rest pain, night pain, pain on stairs, giving way, pain with specific movements, etc."></textarea><button type="button" class="voice-btn" data-voice-target="painPattern">🎤 Dictate</button><div class="quick-options"><button type="button" class="quick-option" data-target="painPattern" data-value="Start-up pain">Start-up pain</button><button type="button" class="quick-option" data-target="painPattern" data-value="Rest pain">Rest pain</button><button type="button" class="quick-option" data-target="painPattern" data-value="Night pain">Night pain</button><button type="button" class="quick-option" data-target="painPattern" data-value="Giving way">Giving way</button><button type="button" class="quick-option" data-target="painPattern" data-value="Pain on stairs">Pain on stairs</button><button type="button" class="quick-option" data-target="painPattern" data-value="Pain during weight bearing">Weight-bearing pain</button><button type="button" class="quick-option" data-target="painPattern" data-value="Pain with range of motion">Pain with ROM</button></div></label>
+      </section>
+
+      <section class="form-section">
+        <h3>3. General Clinical Assessment</h3>
+        <label class="full-field">Physical examination notes<textarea id="physicalExam" placeholder="Relevant examination findings."></textarea><button type="button" class="voice-btn" data-voice-target="physicalExam">🎤 Dictate</button><div class="quick-options"><button type="button" class="quick-option" data-target="physicalExam" data-value="Effusion">Effusion</button><button type="button" class="quick-option" data-target="physicalExam" data-value="Local warmth">Local warmth</button><button type="button" class="quick-option" data-target="physicalExam" data-value="Wound abnormality">Wound abnormality</button><button type="button" class="quick-option" data-target="physicalExam" data-value="Restricted ROM">Restricted ROM</button><button type="button" class="quick-option" data-target="physicalExam" data-value="Instability on examination">Instability</button><button type="button" class="quick-option" data-target="physicalExam" data-value="Focal tenderness">Focal tenderness</button></div></label>
+        <label class="full-field">Relevant medical and surgical history<textarea id="medicalHistory" placeholder="Previous infection, bacteremia, immunosuppression, diabetes, recent antibiotics, previous procedures, etc."></textarea><button type="button" class="voice-btn" data-voice-target="medicalHistory">🎤 Dictate</button></label>
+        <label class="full-field">Additional clinical red flags<textarea id="redFlags" placeholder="Additional urgent clinical concerns."></textarea><button type="button" class="voice-btn" data-voice-target="redFlags">🎤 Dictate</button></label>
+      </section>
+
+      <section class="form-section joint-specific-section">
+        <h3>4. Joint-specific Examination and Imaging</h3>
+        <p class="section-hint">For each item, choose Normal, Abnormal or Not assessed. An unassessed item is not treated as a normal finding.</p>
+        <div id="jointSpecificFields"></div>
+      </section>
+
+      <section class="form-section">
+        <h3>5. Infection Screening and Investigations</h3>
+        <div class="form-grid">
+          <label>Fever<select id="fever"><option value="">Not assessed</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
+          <label>Wound drainage / sinus tract<select id="drainage"><option value="">Not assessed</option><option value="Yes">Yes</option><option value="No">No</option></select></label>
+          <label>ESR (mm/h)<input id="esr" type="number" min="0" step="any" placeholder="ESR"></label>
+          <label>CRP (mg/L)<input id="crp" type="number" min="0" step="any" placeholder="CRP"></label>
+          <label>Synovial WBC (cells/µL)<input id="synovialWbc" type="number" min="0" step="any" placeholder="Synovial WBC"></label>
+          <label>Synovial PMN (%)<input id="synovialPmn" type="number" min="0" max="100" step="any" placeholder="PMN percentage"></label>
+          <label>Culture result<select id="culture"><option value="">Not performed / not recorded</option><option value="Positive">Positive</option><option value="Negative">Negative</option><option value="Pending">Pending</option><option value="Contaminant suspected">Contaminant suspected</option></select></label>
+          <label>Alpha-defensin<select id="alphaDefensin"><option value="">Not performed / not recorded</option><option value="Positive">Positive</option><option value="Negative">Negative</option><option value="Indeterminate">Indeterminate</option></select></label>
+        </div>
+        <label class="full-field">Infection-related details<textarea id="infectionNotes" placeholder="Organism, number of positive samples, concordance, incubation duration, antibiotic exposure, aspiration details, etc."></textarea><button type="button" class="voice-btn" data-voice-target="infectionNotes">🎤 Dictate</button></label>
+        <p class="clinical-note">This is a preliminary screen, not a PJI score. Normal ESR/CRP, a dry tap or a negative culture alone do not exclude infection. Shoulder PJI requires shoulder-specific interpretation, including consideration of low-virulence organisms and prolonged culture where indicated.</p>
+      </section>
+
+      <section class="form-section">
+        <h3>6. Imaging and Other Investigations</h3>
+        <label class="full-field">General imaging report / free-text findings<textarea id="imaging" placeholder="Radiographic findings, comparison with previous studies, component position, radiolucent lines, migration, osteolysis, fracture, etc."></textarea><button type="button" class="voice-btn" data-voice-target="imaging">🎤 Dictate</button><div class="quick-options"><button type="button" class="quick-option" data-target="imaging" data-value="No obvious component migration">No obvious migration</button><button type="button" class="quick-option" data-target="imaging" data-value="Progressive radiolucent lines">Progressive radiolucency</button><button type="button" class="quick-option" data-target="imaging" data-value="Osteolysis">Osteolysis</button><button type="button" class="quick-option" data-target="imaging" data-value="Component malposition suspected">Malposition suspected</button><button type="button" class="quick-option" data-target="imaging" data-value="Periprosthetic fracture suspected">Fracture suspected</button></div></label>
+        <label class="full-field">Additional investigations<textarea id="additionalTests" placeholder="CT, ultrasound, MRI with metal artifact reduction, nuclear imaging, metal ions, nerve studies, aspiration, histology, etc."></textarea><button type="button" class="voice-btn" data-voice-target="additionalTests">🎤 Dictate</button></label>
+      </section>
+
+      <section class="form-section">
+        <h3>7. Differential Diagnoses</h3>
+        <p class="section-hint">Select one or more diagnoses for structured evidence review. Selection means consideration, not confirmation. You may leave this blank; PJI screening and missing-data review still run.</p>
+        <div id="diagnosisOptions" class="diagnosis-grid"></div>
+      </section>
+
+      <section class="form-section">
+        <h3>8. Clinical Comments and Surgeon Assessment</h3>
+        <label class="full-field">Additional clinical comments<textarea id="clinicalComments" placeholder="Other relevant findings or clinical considerations."></textarea><button type="button" class="voice-btn" data-voice-target="clinicalComments">🎤 Dictate</button></label>
+        <label class="full-field">Surgeon's assessment / decision<textarea id="surgeonAssessment" placeholder="To be completed or approved by the treating surgeon."></textarea><button type="button" class="voice-btn" data-voice-target="surgeonAssessment">🎤 Dictate</button></label>
+      </section>
+
+      <div class="action-row">
+        <button type="button" id="analyzeBtn" class="button primary">Analyze Assessment</button>
+        <button type="button" id="clearBtn" class="button secondary">Clear Current Form</button>
+        <button type="button" id="resetBtn" class="button secondary">Reset Application</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="resultsPanel" class="results-panel hidden">
+    <div class="panel-heading"><div><span class="eyebrow">CLINICAL DECISION SUPPORT</span><h2>Assessment Results</h2></div><span id="resultStatus" class="status-label">Preliminary analysis</span></div>
+    <div id="redFlagResults"></div>
+    <section class="result-section"><h3>Clinical Synthesis</h3><div id="diagnosticSummary"></div></section>
+    <section class="result-section"><h3>Differential Diagnosis Review</h3><div id="differentialResults"></div></section>
+    <section class="result-section"><h3>Periprosthetic Joint Infection Assessment</h3><div id="pjiResults"></div></section>
+    <section class="result-section"><h3>Missing Information and Assessment Gaps</h3><div id="missingResults"></div></section>
+    <section class="result-section"><h3>Suggested Next Steps</h3><div id="nextSteps"></div></section>
+    <section class="result-section"><h3>Treatment Planning</h3><div id="treatmentResults"></div></section>
+    <div class="action-row report-actions"><button type="button" id="reportEnBtn" class="button primary">Generate English Report</button><button type="button" id="reportFaBtn" class="button secondary">تولید گزارش فارسی</button><button type="button" id="printBtn" class="button secondary">Print / Save PDF</button></div>
+    <section id="finalReport" class="final-report hidden"></section>
+  </section>
+
+  <div class="medical-disclaimer">This prototype is a clinical decision-support aid. It is not a validated diagnostic system and does not replace clinical judgment, formal diagnostic criteria, local protocols or specialist consultation. Do not use it as the sole basis for treatment or revision decisions.</div>
+</main>
+<footer class="app-footer"><p>Painful Arthroplasty Navigator | PAN MVP v1</p><p>AI-assisted design by Dr. Soheil Mehdipoor</p></footer>
+</body>
+</html>
